@@ -1,0 +1,7 @@
+model,pr_auc,roc_auc,f1,precision,recall,precision_at_100,threshold
+Layer 1: Physics & Telecom Rules,0.7584,0.9869,0.7733,0.8788,0.6905,0.87,0.9
+Layer 2: Per-User Robust MAD Stats,0.4404,0.9385,0.4257,0.4309,0.4206,0.43,0.47
+Layer 3a: Isolation Forest,0.8027,0.9958,0.7839,0.7279,0.8492,0.86,0.83
+Layer 3b: PCA + Mahalanobis,0.8968,0.9979,0.8407,0.95,0.754,0.95,0.61
+Layer 3: ML Ensemble (IF + PCA),0.935,0.999,0.8678,0.9052,0.8333,0.92,0.78
+Full Hybrid Ensemble (L1+L2+L3),0.9198,0.9987,0.8504,0.8438,0.8571,0.88,0.75

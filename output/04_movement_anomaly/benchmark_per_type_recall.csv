@@ -1,0 +1,6 @@
+anomaly_type,injected_count,recall_rules_only,recall_ml_only,recall_hybrid
+teleportation,23,0.9565,0.7391,0.9565
+spatial_overlap,18,0.8889,0.7222,0.8889
+ping_pong_handover,46,0.8913,0.8913,0.8913
+geo_outlier,8,1.0,1.0,1.0
+behavioral_deviation,31,0.0,0.8387,0.6774

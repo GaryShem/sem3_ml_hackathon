@@ -1,0 +1,156 @@
+{
+  "status": "success",
+  "elapsed_sec": 150.59,
+  "ml_backend": "sklearn-IsolationForest",
+  "config": {
+    "random_seed": 42,
+    "max_plausible_speed_kmh": 250.0,
+    "min_teleport_dist_km": 3.0,
+    "min_dt_sec_for_speed": 30.0,
+    "min_overlap_sec": 60.0,
+    "min_overlap_dist_km": 5.0,
+    "ping_pong_window_sec": 600.0,
+    "ping_pong_min_dist_km": 0.05,
+    "ping_pong_max_dist_km": 15.0,
+    "ping_pong_min_returns": 2,
+    "geo_outlier_radius_km": 150.0,
+    "min_user_transitions_for_profile": 10,
+    "robust_z_threshold": 4.5,
+    "home_dist_ratio_threshold": 4.5,
+    "ml_contamination": 0.015,
+    "n_estimators": 128,
+    "max_samples": 256,
+    "pca_variance_ratio": 0.85,
+    "max_ml_fit_rows": 200000,
+    "final_score_threshold": 0.75,
+    "tower_coord_precision": 4,
+    "min_tower_events_for_alert": 20,
+    "tower_anomaly_rate_alert": 0.05
+  },
+  "data_quality": {
+    "source": "/working_dir/c_c42f6998ca9cb2a6/artifacts/file_generation/ttl=63d/intermediate/sem3_ml_hackathon/parquet/processed.parquet",
+    "raw_rows": 6950866,
+    "unique_users_raw": 9739,
+    "missing_coords_rows": 715984,
+    "missing_coords_pct": 10.3,
+    "invalid_time_rows": 0,
+    "duplicate_rows_removed": 0,
+    "clean_geo_rows": 6234882,
+    "unique_users_clean": 9618,
+    "date_min": "2014-05-31 23:00:00",
+    "date_max": "2014-11-30 23:57:12"
+  },
+  "total_anomalies": 347595,
+  "anomaly_rate_pct": 5.575,
+  "anomaly_counts_by_type": {
+    "teleportation": 235040,
+    "geo_outlier": 80848,
+    "behavioral_deviation": 18741,
+    "ping_pong_handover": 12899,
+    "spatial_overlap": 67
+  },
+  "high_risk_users": 4255,
+  "degrading_towers_critical": 398,
+  "degrading_towers_warning": 604,
+  "output_dir": "/working_dir/c_c42f6998ca9cb2a6/artifacts/file_generation/ttl=63d/intermediate/sem3_ml_hackathon/output/04_movement_anomaly",
+  "html_report": "/working_dir/c_c42f6998ca9cb2a6/artifacts/file_generation/ttl=63d/intermediate/sem3_ml_hackathon/output/04_movement_anomaly/demo_report.html",
+  "ablation_metrics": [
+    {
+      "model": "Layer 1: Physics & Telecom Rules",
+      "pr_auc": 0.7584,
+      "roc_auc": 0.9869,
+      "f1": 0.7733,
+      "precision": 0.8788,
+      "recall": 0.6905,
+      "precision_at_100": 0.87,
+      "threshold": 0.9
+    },
+    {
+      "model": "Layer 2: Per-User Robust MAD Stats",
+      "pr_auc": 0.4404,
+      "roc_auc": 0.9385,
+      "f1": 0.4257,
+      "precision": 0.4309,
+      "recall": 0.4206,
+      "precision_at_100": 0.43,
+      "threshold": 0.47
+    },
+    {
+      "model": "Layer 3a: Isolation Forest",
+      "pr_auc": 0.8027,
+      "roc_auc": 0.9958,
+      "f1": 0.7839,
+      "precision": 0.7279,
+      "recall": 0.8492,
+      "precision_at_100": 0.86,
+      "threshold": 0.83
+    },
+    {
+      "model": "Layer 3b: PCA + Mahalanobis",
+      "pr_auc": 0.8968,
+      "roc_auc": 0.9979,
+      "f1": 0.8407,
+      "precision": 0.95,
+      "recall": 0.754,
+      "precision_at_100": 0.95,
+      "threshold": 0.61
+    },
+    {
+      "model": "Layer 3: ML Ensemble (IF + PCA)",
+      "pr_auc": 0.935,
+      "roc_auc": 0.999,
+      "f1": 0.8678,
+      "precision": 0.9052,
+      "recall": 0.8333,
+      "precision_at_100": 0.92,
+      "threshold": 0.78
+    },
+    {
+      "model": "Full Hybrid Ensemble (L1+L2+L3)",
+      "pr_auc": 0.9198,
+      "roc_auc": 0.9987,
+      "f1": 0.8504,
+      "precision": 0.8438,
+      "recall": 0.8571,
+      "precision_at_100": 0.88,
+      "threshold": 0.75
+    }
+  ],
+  "per_type_recall": [
+    {
+      "anomaly_type": "teleportation",
+      "injected_count": 23,
+      "recall_rules_only": 0.9565,
+      "recall_ml_only": 0.7391,
+      "recall_hybrid": 0.9565
+    },
+    {
+      "anomaly_type": "spatial_overlap",
+      "injected_count": 18,
+      "recall_rules_only": 0.8889,
+      "recall_ml_only": 0.7222,
+      "recall_hybrid": 0.8889
+    },
+    {
+      "anomaly_type": "ping_pong_handover",
+      "injected_count": 46,
+      "recall_rules_only": 0.8913,
+      "recall_ml_only": 0.8913,
+      "recall_hybrid": 0.8913
+    },
+    {
+      "anomaly_type": "geo_outlier",
+      "injected_count": 8,
+      "recall_rules_only": 1.0,
+      "recall_ml_only": 1.0,
+      "recall_hybrid": 1.0
+    },
+    {
+      "anomaly_type": "behavioral_deviation",
+      "injected_count": 31,
+      "recall_rules_only": 0.0,
+      "recall_ml_only": 0.8387,
+      "recall_hybrid": 0.6774
+    }
+  ]
+}
