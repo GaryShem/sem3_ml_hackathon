@@ -5,6 +5,7 @@ description = "MTS Hackathon: ML Engineer — Predictive Network Degradation & R
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
+    "catboost>=1.2.0",
     "matplotlib>=3.9.0",
     "numpy>=2.0.0",
     "openpyxl>=3.1.0",
