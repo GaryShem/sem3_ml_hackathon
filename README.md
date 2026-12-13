@@ -12,13 +12,14 @@ sem3_ml_hackathon/
 ├── src/
 │   ├── 00_basic_eda/
 │   │   └── eda.ipynb                    # Первичная сборка, валидация дат, очистка и маппинг user_id
+│   ├── 02_tower_load/                    # ГОТОВОЕ РЕШЕНИЕ: Прогноз почасовой нагрузки базовых станций
+│   │   └── tower_load.ipynb       # Полный ноутбук с EDA, baseline, CatBoost и результатами
 │   ├── 04_movement_anomaly/             # ГОТОВОЕ РЕШЕНИЕ: Детекция аномалий передвижений и деградации БС
 │   │   ├── README.md                    # Подробное описание подхода, формул, метрик и ограничений
 │   │   ├── run.py                       # Воспроизводимый CLI-запуск пайплайна
 │   │   ├── movement_anomaly_demo.ipynb  # Демонстрационный ноутбук с результатами и графиками
 │   │   └── movement_anomaly/            # Модульный Python-пакет (config, data_loader, features, detectors, root_cause, benchmark, visualize, pipeline)
 │   ├── 01_user_prediction/
-│   ├── 02_tower_load/
 │   ├── 03_user_clustering/
 │   └── 05_tower_idle_alert/
 └── tests/
@@ -42,3 +43,17 @@ uv run python tests/test_movement_anomaly.py
 ```
 
 Подробная документация архитектуры, метрик Ablation Study и разбора первопричин (Root Cause) находится в [`src/04_movement_anomaly/README.md`](src/04_movement_anomaly/README.md).
+
+## Модуль 02 — Загруженность базовых станций
+
+Ноутбук [`src/02_tower_load/tower_load.ipynb`](src/02_tower_load/tower_load.ipynb) содержит обработку исходных Excel-файлов, формирование почасовой нагрузки, временную валидацию, два baseline, CatBoost, метрики и графики.
+
+```bash
+# 1. Установка зависимостей
+uv sync
+
+# 2. Открыть ноутбук в Jupyter (или открыть его в VS Code и выбрать окружение проекта)
+uv run jupyter lab src/02_tower_load/tower_load.ipynb
+```
+
+По умолчанию ноутбук читает `Shanghai-Telcome-Six-Months-DataSet.zip` из папки `Downloads` текущего пользователя. Описание подхода, метрики и ограничения находятся внутри ноутбука.
