@@ -57,3 +57,28 @@ uv run jupyter lab src/02_tower_load/tower_load.ipynb
 ```
 
 По умолчанию ноутбук читает `Shanghai-Telcome-Six-Months-DataSet.zip` из папки `Downloads` текущего пользователя. Описание подхода, метрики и ограничения находятся внутри ноутбука.
+
+
+## Модуль 03 — Кластеризация пользователей
+
+В папке `src/03_user_clustering` находятся два ноутбука:
+
+* [`src/03_user_clustering/feature_engineering.ipynb`](src/03_user_clustering/feature_engineering.ipynb) - построение нового датасета для задачи кластеризации.
+* [`src/03_user_clustering/user_clustering.ipynb`](src/03_user_clustering/user_clustering.ipynb) - обучение моделей кластеризации и результат.
+
+```bash
+# 1. Установка зависимостей
+uv sync
+
+# 2. Для начала необходимо выполнить шаги базового EDA, чтобы сгенерировать набор очищенных данных.
+#    Для этого нужно запустить ноутбук в Jupyter.
+uv run jupyter lab src/00_basic_eda/eda.ipynb
+
+# 3. Запустить ноутбук для генерации нового датасета для кластеризации.
+uv run jupyter lab src/03_user_clustering/feature_engineering.ipynb
+
+# 4. Запустить ноутбук для обучения моделей и получения результатов.
+uv run jupyter lab src/03_user_clustering/user_clustering.ipynb
+```
+
+Описание логики и результатов смотреть в самих ноутбуках.
