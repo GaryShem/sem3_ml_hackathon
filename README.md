@@ -36,24 +36,6 @@ uv run jupyter lab src/01_user_prediction/current_session_prediction.ipynb
 ```
 NB! Ноутбук содержит в себе код с комментариями, а также эксперименты с различными моделями. Повторный запуск без кеша может занять значительное время на обучение моделей.
 
-## Быстрый старт (Модуль 04 — Аномалии передвижений пользователей)
-
-```bash
-# 1. Установка зависимостей
-uv sync
-
-# 2. Быстрый демо-запуск (генерирует отчёт output/04_movement_anomaly/demo_report.html и графики)
-uv run python src/04_movement_anomaly/run.py --demo
-
-# 3. Запуск на полном датасете (после сборки parquet/processed.parquet в src/00_basic_eda/eda.ipynb)
-uv run python src/04_movement_anomaly/run.py
-
-# 4. Проверка автотестов
-uv run python tests/test_movement_anomaly.py
-```
-
-Подробная документация архитектуры, метрик Ablation Study и разбора первопричин (Root Cause) находится в [`src/04_movement_anomaly/README.md`](src/04_movement_anomaly/README.md).
-
 ## Модуль 02 — Загруженность базовых станций
 
 Ноутбук [`src/02_tower_load/tower_load.ipynb`](src/02_tower_load/tower_load.ipynb) содержит обработку исходных Excel-файлов, формирование почасовой нагрузки, временную валидацию, два baseline, CatBoost, метрики и графики.
@@ -92,3 +74,21 @@ uv run jupyter lab src/03_user_clustering/user_clustering.ipynb
 ```
 
 Описание логики и результатов смотреть в самих ноутбуках.
+
+## Быстрый старт (Модуль 04 — Аномалии передвижений пользователей)
+
+```bash
+# 1. Установка зависимостей
+uv sync
+
+# 2. Быстрый демо-запуск (генерирует отчёт output/04_movement_anomaly/demo_report.html и графики)
+uv run python src/04_movement_anomaly/run.py --demo
+
+# 3. Запуск на полном датасете (после сборки parquet/processed.parquet в src/00_basic_eda/eda.ipynb)
+uv run python src/04_movement_anomaly/run.py
+
+# 4. Проверка автотестов
+uv run python tests/test_movement_anomaly.py
+```
+
+Подробная документация архитектуры, метрик Ablation Study и разбора первопричин (Root Cause) находится в [`src/04_movement_anomaly/README.md`](src/04_movement_anomaly/README.md).
